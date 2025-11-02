@@ -13,12 +13,20 @@ const routes = [
   //   name: 'Home',
   //   component: () => import('../views/HomeView.vue')
   // }
+
+
+  // {
+  //   path: '/dashboard',
+  //   name: 'Dashboard',
+  //   component: () => import('../views/DashboardView.vue'),
+  //   meta: { requiresAuth: true }
+  // }
+
+
   {
-    path: '/dashboard',
-    name: 'Dashboard',
-    component: () => import('../views/DashboardView.vue'),
-    meta: { requiresAuth: true }
-  }
+  path: '/dashboard',
+  component: () => import('../views/DashboardView.vue')
+}
 
 
 ]
@@ -29,14 +37,27 @@ const router = createRouter({
   routes,
 })
 
+// router.beforeEach((to, from, next) => {
+//   const token = localStorage.getItem('token')
+//   if (to.meta.requiresAuth && !token) {
+//     next('/login')
+//   } else {
+//     next()
+//   }
+// })
+
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
+
   if (to.meta.requiresAuth && !token) {
     next('/login')
+  } else if (to.path === '/login' && token) {
+    next('/dashboard')
   } else {
     next()
   }
 })
+
 
 
 export default router

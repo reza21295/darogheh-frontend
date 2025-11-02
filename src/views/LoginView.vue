@@ -111,6 +111,8 @@
 <script>
 import { login, register } from '../Service/authService'
 
+
+
 export default {
   name: 'LoginView',
   data() {
