@@ -6,8 +6,6 @@ const instance = axios.create({
     'Content-Type': 'application/json',
   },
 })
-
-// اگر توکن JWT داشته باشیم اینجا اضافه میشه
 instance.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
   if (token) config.headers.Authorization = `Bearer ${token}`

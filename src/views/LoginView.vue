@@ -117,12 +117,12 @@ export default {
   name: 'LoginView',
   data() {
     return {
-      // وضعیت آیکون‌ها
+
       showPassword: false,
       showConfirmPassword: false,
       showLoginPassword: false,
 
-      // فیلدها
+
       username: '',
       email: '',
       password: '',
@@ -146,13 +146,13 @@ export default {
       }
 
       try {
-        // ارسال به سرور
+
         const response = await login({
           username: this.loginUsername,
           password: this.loginPassword,
         })
 
-        // پاسخ موفق
+
         if (response.status === 200) {
           alert('✅ ورود موفق!')
           localStorage.setItem('token', response.data.token)
@@ -178,7 +178,7 @@ export default {
       }
 
       try {
-        // ارسال درخواست ثبت‌نام
+
         const response = await register({
           username: this.username,
           email: this.email,
@@ -188,8 +188,6 @@ export default {
         if (response.status === 201 || response.status === 200) {
           alert('🎉 ثبت‌نام موفق!')
           console.log('ثبت‌نام شد:', response.data)
-          // مثلا بعد از ثبت‌نام برگرده به صفحه‌ی ورود
-          // this.$router.push('/login')
         }
       } catch (error) {
         console.error(error)
@@ -307,7 +305,7 @@ h2 {
   height: 50px;
   border: 1px solid #ddd;
   border-radius: 8px;
-  padding: 0 45px 0 45px; /* فضای کافی برای آیکون چپ و راست */
+  padding: 0 45px 0 45px;
   font-size: 16px;
   outline: none;
   background: #f9f9f9;

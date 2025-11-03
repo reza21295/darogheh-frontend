@@ -55,25 +55,25 @@ export default {
 <style scoped>
 .dashboard-layout {
   display: flex;
-  flex-direction: row-reverse; /* سایدبار سمت راست */
+  flex-direction: row-reverse;
   height: 100vh;
   overflow: hidden;
   background-color: #f6f7fb;
 }
 
-/* دکمه باز و بسته کردن سایدبار */
+
 .toggle-btn {
   position: fixed;
-  top: 10px;            /* کمی بالاتر رفت */
-  right: 130px;         /* کنار سایدبار */
+  top: 10px;
+  right: 130px;
   z-index: 1000;
-  background: #00707d;  /* رنگ کمی روشن‌تر برای دیده شدن */
+  background: #00707d;
   color: white;
   border: none;
-  border-radius: 50%;   /* دکمه گرد شد */
-  width: 32px;          /* کوچیک‌تر */
+  border-radius: 50%;
+  width: 32px;
   height: 32px;
-  font-size: 14px;      /* فلش کوچیک‌تر */
+  font-size: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -85,18 +85,14 @@ export default {
   background: #22756d;
 }
 
-/* وقتی سایدبار بسته میشه */
 .toggle-btn.toggle-collapsed {
-  right: 10px; /* میاد کنار صفحه */
+  right: 10px;
 }
 
-
-/* وقتی سایدبار بسته میشه */
 .toggle-btn.toggle-collapsed {
   right: 0;
 }
 
-/* سایدبار */
 .sidebar {
   width: 140px;
   background: #34929e;
@@ -111,8 +107,6 @@ export default {
   padding: 0;
   overflow: hidden;
 }
-
-/* دکمه‌های داخل سایدبار */
 .sidebar button {
   background: none;
   border: none;
@@ -128,7 +122,7 @@ export default {
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* محتوای اصلی */
+
 .main-content {
   flex: 1;
   padding: 20px;
@@ -139,7 +133,6 @@ export default {
   margin-right: 0;
 }
 
-/* ریسپانسیو */
 @media (max-width: 768px) {
   .sidebar {
     position: fixed;
