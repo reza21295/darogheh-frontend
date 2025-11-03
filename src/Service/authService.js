@@ -12,16 +12,27 @@
 
 
 
-export const login = async (data) => {
-  // یه تاخیر مصنوعی (شبیه سرور واقعی)
-  await new Promise(r => setTimeout(r, 500))
+// services/auth.js
+const API_BASE =  'https://api.example.com';
 
-  // داده‌های تستی
-  if (data.email === 'admin@test.com' && data.password === '1234') {
-    return { data: { token: 'fake-token-123' } }
-  } else {
-    throw new Error('Invalid credentials')
+export const login = async (data) => {
+  // data باید چیزی مثل { email: '...', password: '...' } باشد
+  const res = await fetch(`${API_BASE}/login`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(data)
+  });
+
+  if (!res.ok) {
+    // می‌تونی خطاها را بسته به status تحلیل کنی
+    const errText = await res.text().catch(() => '');
+    throw new Error(errText || `HTTP error ${res.status}`);
   }
+
+  const json = await res.json();
+  return json; // فرض: { token: '...' , user: { ... } }
 }
 
 export const register = async (data) => {
