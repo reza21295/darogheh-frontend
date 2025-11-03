@@ -1,108 +1,117 @@
 <template>
   <div class="container">
-    <div class="wrapper" ref="wrapper">
-      <!-- ثبت نام -->
-      <div class="form-wrapper sign-up">
-        <form @submit.prevent="handleSignUp">
-          <h2>ثبت‌نام</h2>
+    <div class="content">
+      <div class="logo-box">
+        <img src="@/assets/MorvaridBackground.png" alt="Morvarid Studio Logo" class="logo" />
 
-          <div class="input-group">
-            <span class="input-icon"><i class="fa-solid fa-user"></i></span>
-            <input v-model="username" type="text" required placeholder=" " />
-            <label>نام کاربری</label>
-          </div>
-
-          <div class="input-group">
-            <span class="input-icon"><i class="fa-solid fa-envelope"></i></span>
-            <input v-model="email" type="email" required placeholder=" " />
-            <label>ایمیل</label>
-          </div>
-
-          <div class="input-group">
-            <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
-            <input
-              v-model="password"
-              :type="showPassword ? 'text' : 'password'"
-              required
-              placeholder=" "
-            />
-            <label>رمز عبور</label>
-            <span class="toggle-password" @click="togglePassword('password')">
-              <i :class="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
-            </span>
-          </div>
-
-          <div class="input-group">
-            <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
-            <input
-              v-model="confirmPassword"
-              :type="showConfirmPassword ? 'text' : 'password'"
-              required
-              placeholder=" "
-            />
-            <label>تکرار رمز عبور</label>
-            <span class="toggle-password" @click="togglePassword('confirm')">
-              <i :class="showConfirmPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
-            </span>
-          </div>
-
-          <button type="submit" class="btn">ثبت‌نام</button>
-
-          <div class="sign-link">
-            <p>
-              حساب داری؟
-              <a href="#" class="signIn-link">ورود</a>
-            </p>
-          </div>
-        </form>
+        <p class="logo-text">استودیو فرهنگی هنری مروارید</p>
       </div>
 
-      <!-- ورود -->
-      <div class="form-wrapper sign-in">
-        <form @submit.prevent="handleLogin">
-          <h2>ورود</h2>
+      <div class="wrapper" ref="wrapper">
+        <!-- ثبت نام -->
+        <div class="form-wrapper sign-up">
+          <form @submit.prevent="handleSignUp">
+            <h2>ثبت‌نام</h2>
 
-          <div class="input-group">
-            <span class="input-icon"><i class="fa-solid fa-user"></i></span>
-            <input v-model="loginUsername" type="text" required placeholder=" " />
-            <label>نام کاربری</label>
-          </div>
-
-          <div class="input-group">
-            <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
-            <input
-              v-model="loginPassword"
-              :type="showLoginPassword ? 'text' : 'password'"
-              required
-              placeholder=" "
-            />
-            <label>رمز عبور</label>
-            <span class="toggle-password" @click="togglePassword('login')">
-              <i :class="showLoginPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
-            </span>
-          </div>
-
-          <div class="auth-options">
-            <div class="forgot-pass">
-              <a href="#">فراموشی رمز عبور؟</a>
+            <div class="input-group">
+              <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+              <input v-model="username" type="text" required placeholder=" " />
+              <label>نام کاربری</label>
             </div>
-            <div class="remember-me">
-              <label>
-                <input type="checkbox" v-model="rememberMe" />
-                مرا به یاد داشته باش
-              </label>
+
+            <div class="input-group">
+              <span class="input-icon"><i class="fa-solid fa-envelope"></i></span>
+              <input v-model="email" type="email" required placeholder=" " />
+              <label>ایمیل</label>
             </div>
-          </div>
 
-          <button type="submit" class="btn">ورود</button>
+            <div class="input-group">
+              <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+              <input
+                v-model="password"
+                :type="showPassword ? 'text' : 'password'"
+                required
+                placeholder=" "
+              />
+              <label>رمز عبور</label>
+              <span class="toggle-password" @click="togglePassword('password')">
+                <i :class="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+              </span>
+            </div>
 
-          <div class="sign-link">
-            <p>
-              حساب نداری؟
-              <a href="#" class="signUp-link">ثبت‌نام</a>
-            </p>
-          </div>
-        </form>
+            <div class="input-group">
+              <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+              <input
+                v-model="confirmPassword"
+                :type="showConfirmPassword ? 'text' : 'password'"
+                required
+                placeholder=" "
+              />
+              <label>تکرار رمز عبور</label>
+              <span class="toggle-password" @click="togglePassword('confirm')">
+                <i :class="showConfirmPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+              </span>
+            </div>
+
+            <button type="submit" class="btn">ثبت‌نام</button>
+
+            <div class="sign-link">
+              <p>
+                حساب داری؟
+                <a href="#" class="signIn-link">ورود</a>
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <!-- ورود -->
+
+        <div class="form-wrapper sign-in">
+          <form @submit.prevent="handleLogin">
+            <h2>ورود</h2>
+
+            <div class="input-group">
+              <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+              <input v-model="loginUsername" type="text" required placeholder=" " />
+              <label>نام کاربری</label>
+            </div>
+
+            <div class="input-group">
+              <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+              <input
+                v-model="loginPassword"
+                :type="showLoginPassword ? 'text' : 'password'"
+                required
+                placeholder=" "
+              />
+              <label>رمز عبور</label>
+              <span class="toggle-password" @click="togglePassword('login')">
+                <i :class="showLoginPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+              </span>
+            </div>
+
+            <div class="auth-options">
+              <div class="forgot-pass">
+                <a href="#">فراموشی رمز عبور؟</a>
+              </div>
+              <div class="remember-me">
+                <label>
+                  <input type="checkbox" v-model="rememberMe" />
+                  مرا به یاد داشته باش
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn">ورود</button>
+
+            <div class="sign-link">
+              <p>
+                حساب نداری؟
+                <a href="#" class="signUp-link">ثبت‌نام</a>
+              </p>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   </div>
@@ -110,8 +119,6 @@
 
 <script>
 import { login, register } from '../Service/authService'
-
-
 
 export default {
   name: 'LoginView',
@@ -198,7 +205,6 @@ export default {
     },
   },
 
-
   mounted() {
     const wrapper = this.$refs.wrapper
     const signUpLink = wrapper.querySelector('.signUp-link')
@@ -246,15 +252,55 @@ export default {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(#2196f3, #e91e63);
-  padding: 20px;
+  background: linear-gradient(135deg, #1e88e5, #42a5f5);
   overflow: hidden;
+  padding: 40px;
+}
+
+.content {
+
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  width: 100%;
+  gap: 200px;
+  padding: 0 40px;
+}
+
+.logo-box {
+  flex: 1;
+  text-align: center;
+  animation: fadeInUp 0.8s ease both;
+}
+.logo {
+  width: 300px;
+  height: auto;
+}
+
+.logo-text {
+  margin-top: -10px;
+  font-size: 26px;
+  color: #ffffff;
+  font-weight: 1000;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 1200px) {
+  .logo {
+    width: 220px;
+  }
+  .logo-text {
+    font-size: 22px;
+  }
 }
 
 .wrapper {
   position: relative;
-  width: 400px;
-  height: 520px;
+  flex: 1;
+  max-width: 400px;
+  height: 480px;
   transition: transform 0.3s ease;
 }
 
@@ -392,7 +438,10 @@ h2 {
 .btn {
   width: 100%;
   height: 50px;
-  background: linear-gradient(to right, #2196f3, #e91e63);
+  /*background: linear-gradient(to right, #2196f3, #e91e63);*/
+  background: linear-gradient(135deg, #1e88e5, #42a5f5);
+
+  /*background: linear-gradient(90deg, #1976d2, #e91e63);*/
   border: none;
   border-radius: 8px;
   color: #fff;
@@ -429,7 +478,7 @@ h2 {
 
 /* انیمیشن فرم‌ها */
 .wrapper.animate-signUp .form-wrapper.sign-in {
-  transform: rotate(7deg);
+  transform: rotate(0deg);
   animation: animateRotate 0.7s ease-in-out forwards;
   animation-delay: 0.3s;
 }
@@ -438,20 +487,31 @@ h2 {
   animation: animateSignIn 1.5s ease-in-out forwards;
 }
 
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes animateSignIn {
   0% {
     transform: translateX(0);
   }
   50% {
-    transform: translateX(-500px);
+    transform: translateX(-200px);
   }
   100% {
-    transform: translateX(0) rotate(7deg);
+    transform: translateX(0) rotate(360deg);
   }
 }
 
 .wrapper .form-wrapper.sign-up {
-  transform: rotate(7deg);
+  transform: rotate(0deg);
 }
 
 .wrapper.animate-signIn .form-wrapper.sign-up {
@@ -461,7 +521,7 @@ h2 {
 
 @keyframes animateRotate {
   0% {
-    transform: rotate(7deg);
+    transform: rotate(0deg);
   }
   100% {
     transform: rotate(0);
@@ -479,11 +539,10 @@ h2 {
     z-index: 1;
   }
   50% {
-    transform: translateX(500px);
+    transform: translateX(200px);
   }
   100% {
-    transform: translateX(0) rotate(7deg);
+    transform: translateX(0) rotate(360deg);
   }
 }
 </style>
-
