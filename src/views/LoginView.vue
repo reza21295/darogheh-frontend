@@ -287,15 +287,33 @@ export default {
   text-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
 }
 
-@media (max-width: 1200px) {
-  .logo {
-    width: 220px;
+@media (max-width: 900px) {
+  .content {
+    flex-direction: column;      /* لوگو بالا، فرم پایین */
+    justify-content: center;
+    align-items: center;
+    gap: 30px;                   /* فاصله بین لوگو و فرم */
   }
+
+  .logo-box {
+    flex: none;
+    margin-bottom: 10px;
+  }
+
+  .logo {
+    width: 160px;                /* لوگو کوچکتر */
+  }
+
   .logo-text {
-    font-size: 22px;
+    font-size: 18px;             /* متن کوچکتر */
+  }
+
+  .wrapper {
+    flex: none;
+    max-width: 90%;              /* فرم جمع‌تر بشه */
+    height: auto;
   }
 }
-
 .wrapper {
   position: relative;
   flex: 1;
@@ -438,10 +456,7 @@ h2 {
 .btn {
   width: 100%;
   height: 50px;
-  /*background: linear-gradient(to right, #2196f3, #e91e63);*/
   background: linear-gradient(135deg, #1e88e5, #42a5f5);
-
-  /*background: linear-gradient(90deg, #1976d2, #e91e63);*/
   border: none;
   border-radius: 8px;
   color: #fff;

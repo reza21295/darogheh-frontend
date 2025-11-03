@@ -24,9 +24,9 @@
 </template>
 
 <script>
-import RegisterForm from './dashboard/RegisterForm.vue'
-import UserProfile from './dashboard/UserProfile.vue'
-import WorkDesk from './dashboard/WorkDesk.vue'
+import RegisterForm from './Dashboard/RegisterForm.vue'
+import UserProfile from './Dashboard/UserProfile.vue'
+import WorkDesk from './Dashboard/WorkDesk.vue'
 
 export default {
   name: 'DashboardLayout',
@@ -67,7 +67,8 @@ export default {
   top: 10px;            /* کمی بالاتر رفت */
   right: 130px;         /* کنار سایدبار */
   z-index: 1000;
-  background: #00707d;  /* رنگ کمی روشن‌تر برای دیده شدن */
+  background: linear-gradient(135deg, #1c64a1, #00569a);
+;  /* رنگ کمی روشن‌تر برای دیده شدن */
   color: white;
   border: none;
   border-radius: 50%;   /* دکمه گرد شد */
@@ -82,7 +83,8 @@ export default {
 }
 
 .toggle-btn:hover {
-  background: #22756d;
+  background: linear-gradient(135deg, #1e88e5, #42a5f5);
+
 }
 
 /* وقتی سایدبار بسته میشه */
@@ -99,7 +101,8 @@ export default {
 /* سایدبار */
 .sidebar {
   width: 140px;
-  background: #34929e;
+  background: linear-gradient(135deg, #1e88e5, #42a5f5);
+
   color: white;
   display: flex;
   flex-direction: column;
