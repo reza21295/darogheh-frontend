@@ -18,14 +18,14 @@ const routes = [
   // {
   //   path: '/dashboard',
   //   name: 'Dashboard',
-  //   component: () => import('../views/DashboardView.vue'),
+  //   component: () => import('../views/DashboardLayout.vue'),
   //   meta: { requiresAuth: true }
   // }
 
 
   {
   path: '/dashboard',
-  component: () => import('../views/DashboardView.vue')
+  component: () => import('../views/DashboardLayout.vue')
 }
 
 
