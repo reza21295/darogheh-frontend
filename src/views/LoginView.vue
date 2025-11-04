@@ -274,7 +274,7 @@ export default {
   min-height: 100vh;
   background: linear-gradient(135deg, #1e88e5, #42a5f5);
   overflow: hidden;
-  padding: 0px;
+  /*padding: 0px;*/
 }
 
 .content {
@@ -318,7 +318,7 @@ export default {
     flex-direction: column;      /* لوگو بالا، فرم پایین */
     justify-content: center;
     align-items: center;
-    gap: 0px;                   /* فاصله بین لوگو و فرم */
+    /*gap: 0px;*/                   /* فاصله بین لوگو و فرم */
   }
 
   .logo-box {
