@@ -13,17 +13,35 @@
           <form @submit.prevent="handleSignUp">
             <h2>ثبت‌نام</h2>
 
+
             <div class="input-group">
               <span class="input-icon"><i class="fa-solid fa-user"></i></span>
               <input v-model="username" type="text" required placeholder=" " />
               <label>نام کاربری</label>
             </div>
 
+
             <div class="input-group">
               <span class="input-icon"><i class="fa-solid fa-envelope"></i></span>
               <input v-model="email" type="email" required placeholder=" " />
               <label>ایمیل</label>
             </div>
+
+
+
+            <div class="input-group">
+              <span class="input-icon"><i class="fa-solid fa-phone"></i></span>
+              <input
+                v-model="phone"
+                type="text"
+                required
+                maxlength="11"
+                pattern="[0-9]*"
+                placeholder=" "
+              />
+              <label>شماره تلفن</label>
+            </div>
+
 
             <div class="input-group">
               <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
@@ -33,6 +51,7 @@
                 required
                 placeholder=" "
               />
+
               <label>رمز عبور</label>
               <span class="toggle-password" @click="togglePassword('password')">
                 <i :class="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
@@ -132,6 +151,7 @@ export default {
 
       username: '',
       email: '',
+      phone: '',
       password: '',
       confirmPassword: '',
       loginUsername: '',
@@ -189,6 +209,7 @@ export default {
         const response = await register({
           username: this.username,
           email: this.email,
+          phone: this.phone,
           password: this.password,
         })
 
@@ -243,6 +264,7 @@ export default {
   box-sizing: border-box;
   font-family: 'Vazirmatn', sans-serif;
   direction: rtl;
+
 }
 
 .container {
@@ -252,7 +274,7 @@ export default {
   min-height: 100vh;
   background: linear-gradient(135deg, #1e88e5, #42a5f5);
   overflow: hidden;
-  padding: 40px;
+  padding: 0px;
 }
 
 .content {
@@ -285,12 +307,18 @@ export default {
   text-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
 }
 
+
+@media (max-height: 700px) {
+  html, body {
+    overflow: auto;
+  }
+}
 @media (max-width: 900px) {
   .content {
     flex-direction: column;      /* لوگو بالا، فرم پایین */
     justify-content: center;
     align-items: center;
-    gap: 30px;                   /* فاصله بین لوگو و فرم */
+    gap: 0px;                   /* فاصله بین لوگو و فرم */
   }
 
   .logo-box {
@@ -309,26 +337,29 @@ export default {
   .wrapper {
     flex: none;
     max-width: 90%;              /* فرم جمع‌تر بشه */
-    height: auto;
+    height: 100px;
   }
 }
 .wrapper {
   position: relative;
   flex: 1;
-  max-width: 400px;
-  height: 480px;
+  max-width: 350px;
+  height: 550px;
+
   transition: transform 0.3s ease;
 }
 
 .form-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
   position: absolute;
   top: 0;
   left: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
