@@ -175,7 +175,7 @@ export default {
       try {
 
         const response = await login({
-          username: this.loginUsername,
+          name: this.loginUsername,
           password: this.loginPassword,
         })
 
@@ -207,7 +207,7 @@ export default {
       try {
 
         const response = await register({
-          username: this.username,
+          name: this.username,
           email: this.email,
           phone: this.phone,
           password: this.password,
